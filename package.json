@@ -1,0 +1,16 @@
+{
+    "name": "edupulse-soa-root",
+    "version": "1.0.0",
+    "private": true,
+    "description": "EduPulse Academy SOA Microservices Platform",
+    "scripts": {
+        "dev": "npm --prefix frontend run dev",
+        "build": "npm --prefix frontend run build",
+        "preview": "npm --prefix frontend run preview",
+        "test": "powershell -ExecutionPolicy Bypass -File .\\test-fullstack-integration.ps1",
+        "test:integration": "powershell -ExecutionPolicy Bypass -File .\\test-fullstack-integration.ps1",
+        "audit": "powershell -ExecutionPolicy Bypass -File .\\scripts\\audit-fullstack-engine.ps1",
+        "start": "powershell -ExecutionPolicy Bypass -File .\\start-all.ps1",
+        "stop": "powershell -ExecutionPolicy Bypass -File .\\stop-all.ps1"
+    }
+}

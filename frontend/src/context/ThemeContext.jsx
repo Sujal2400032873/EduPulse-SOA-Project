@@ -13,6 +13,11 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', themeMode);
+    if (themeMode === 'dark' || themeMode === 'medium') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
     localStorage.setItem('edupulse_theme_mode', themeMode);
   }, [themeMode]);
 

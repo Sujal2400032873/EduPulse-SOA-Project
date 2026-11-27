@@ -23,11 +23,11 @@
   --bg-hover: #E4EBF6;
   --border-color: #E4E9F2;
 
-  /* Typography - Curated Deep Slate and Muted Ink */
-  --text-primary: #172033;
-  --text-secondary: #69758A;
-  --text-muted: #8B98AD;
-  --text-light: #BAC4D4;
+  /* Typography - Crisp High-Contrast Dark Slate & Ink in Light Mode */
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
 
   /* Status Accents */
   --status-success: #16865C;
@@ -63,7 +63,7 @@
 }
 
 /* Dark Mode: Deep Academic Midnight Obsidian */
-[data-theme="dark"] {
+[data-theme="dark"], .dark {
   --primary-color: #60A5FA;
   --primary-hover: #3B82F6;
   --primary-light: #1E3A8A;
@@ -79,10 +79,10 @@
   --border-color: #2E3D5C;
 
   /* Pure White Crisp Typography */
-  --text-primary: #FFFFFF;
+  --text-primary: #F8FAFC;
   --text-secondary: #E2E8F0;
   --text-muted: #94A3B8;
-  --text-light: #64748B;
+  --text-light: #CBD5E1;
 
   --status-success: #4ADE80;
   --status-warning: #FBBF24;
@@ -532,50 +532,305 @@ header, .site-header {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Common utility overrides inside the dark portal. */
-.ep-portal .bg-white,
-.ep-portal .bg-surface-card { background-color: var(--bg-card) !important; }
+/* ==========================================================================
+   DYNAMIC THEME TYPOGRAPHY & HIGH-CONTRAST DARK MODE ENGINE
+   Guarantees light text on dark backgrounds and dark text on light backgrounds
+   ========================================================================== */
+
+/* Universal Surface Overrides in Dark Mode */
+[data-theme="dark"] .bg-white,
+[data-theme="medium"] .bg-white,
+.dark .bg-white,
+.ep-portal .bg-white { 
+  background-color: var(--bg-card) !important; 
+}
+
+[data-theme="dark"] .bg-surface,
+[data-theme="dark"] .bg-surface-soft,
+[data-theme="medium"] .bg-surface,
+[data-theme="medium"] .bg-surface-soft,
+.dark .bg-surface,
+.dark .bg-surface-soft,
 .ep-portal .bg-surface,
-.ep-portal .bg-surface-soft { background-color: var(--bg-surface) !important; }
-.ep-portal .border-surface-border { border-color: var(--border-color) !important; }
-.ep-portal .text-ink-primary { color: var(--text-primary) !important; }
-.ep-portal .text-ink-secondary { color: var(--text-secondary) !important; }
-.ep-portal .text-ink-muted { color: var(--text-muted) !important; }
-.ep-portal .text-ink-light { color: var(--text-light) !important; }
+.ep-portal .bg-surface-soft { 
+  background-color: var(--bg-surface) !important; 
+}
 
-.ep-portal .bg-primary-50,
-.ep-portal .bg-primary-50\/40,
-.ep-portal .bg-primary-50\/60 { background-color: rgba(99,102,241,.10) !important; }
+[data-theme="dark"] .border-surface-border,
+[data-theme="medium"] .border-surface-border,
+.dark .border-surface-border,
+.ep-portal .border-surface-border { 
+  border-color: var(--border-color) !important; 
+}
 
-.ep-portal .bg-emerald-50,
-.ep-portal .bg-emerald-50\/70 { background-color: rgba(16,185,129,.09) !important; }
-.ep-portal .bg-amber-50 { background-color: rgba(245,158,11,.09) !important; }
-.ep-portal .bg-blue-50 { background-color: rgba(59,130,246,.09) !important; }
-.ep-portal .bg-rose-50 { background-color: rgba(244,63,94,.09) !important; }
-.ep-portal .bg-slate-100 { background-color: rgba(148,163,184,.10) !important; }
+/* Base Ink Colors Driven Dynamically */
+[data-theme="dark"] .text-ink-primary,
+[data-theme="medium"] .text-ink-primary,
+.dark .text-ink-primary,
+.ep-portal .text-ink-primary { 
+  color: #F8FAFC !important; 
+}
 
+[data-theme="dark"] .text-ink-secondary,
+[data-theme="medium"] .text-ink-secondary,
+.dark .text-ink-secondary,
+.ep-portal .text-ink-secondary { 
+  color: #CBD5E1 !important; 
+}
+
+[data-theme="dark"] .text-ink-muted,
+[data-theme="medium"] .text-ink-muted,
+.dark .text-ink-muted,
+.ep-portal .text-ink-muted { 
+  color: #94A3B8 !important; 
+}
+
+[data-theme="dark"] .text-ink-light,
+[data-theme="medium"] .text-ink-light,
+.dark .text-ink-light,
+.ep-portal .text-ink-light { 
+  color: #CBD5E1 !important; 
+}
+
+/* Dynamic Font Inversion for Hardcoded Dark Slates/Grays in Dark Mode */
+[data-theme="dark"] .text-slate-900,
+[data-theme="dark"] .text-slate-800,
+[data-theme="dark"] .text-slate-700,
+[data-theme="medium"] .text-slate-900,
+[data-theme="medium"] .text-slate-800,
+[data-theme="medium"] .text-slate-700,
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.ep-portal .text-slate-800 { 
+  color: #F8FAFC !important; 
+}
+
+[data-theme="dark"] .text-slate-600,
+[data-theme="dark"] .text-slate-500,
+[data-theme="medium"] .text-slate-600,
+[data-theme="medium"] .text-slate-500,
+.dark .text-slate-600,
+.dark .text-slate-500 { 
+  color: #CBD5E1 !important; 
+}
+
+[data-theme="dark"] .text-gray-900,
+[data-theme="dark"] .text-gray-800,
+[data-theme="dark"] .text-gray-700,
+.dark .text-gray-900,
+.dark .text-gray-800,
+.dark .text-gray-700 { 
+  color: #F8FAFC !important; 
+}
+
+[data-theme="dark"] .text-gray-600,
+[data-theme="dark"] .text-gray-500,
+.dark .text-gray-600,
+.dark .text-gray-500 { 
+  color: #CBD5E1 !important; 
+}
+
+/* Dynamic Status Typography in Dark Mode (High-Luminance Pastels) */
+[data-theme="dark"] .text-emerald-700,
+[data-theme="dark"] .text-emerald-800,
+[data-theme="medium"] .text-emerald-700,
+[data-theme="medium"] .text-emerald-800,
+.dark .text-emerald-700,
+.dark .text-emerald-800,
 .ep-portal .text-emerald-700,
-.ep-portal .text-emerald-800 { color: #6ee7b7 !important; }
-.ep-portal .text-amber-700,
-.ep-portal .text-amber-800 { color: #fcd34d !important; }
-.ep-portal .text-blue-800 { color: #93c5fd !important; }
-.ep-portal .text-rose-800 { color: #fda4af !important; }
-.ep-portal .text-slate-800 { color: #cbd5e1 !important; }
+.ep-portal .text-emerald-800 { 
+  color: #6EE7B7 !important; 
+}
 
+[data-theme="dark"] .text-amber-700,
+[data-theme="dark"] .text-amber-800,
+[data-theme="dark"] .text-amber-900,
+[data-theme="medium"] .text-amber-700,
+[data-theme="medium"] .text-amber-800,
+[data-theme="medium"] .text-amber-900,
+.dark .text-amber-700,
+.dark .text-amber-800,
+.dark .text-amber-900,
+.ep-portal .text-amber-700,
+.ep-portal .text-amber-800 { 
+  color: #FCD34D !important; 
+}
+
+[data-theme="dark"] .text-blue-700,
+[data-theme="dark"] .text-blue-800,
+[data-theme="dark"] .text-blue-900,
+[data-theme="medium"] .text-blue-700,
+[data-theme="medium"] .text-blue-800,
+[data-theme="medium"] .text-blue-900,
+.dark .text-blue-700,
+.dark .text-blue-800,
+.dark .text-blue-900,
+.ep-portal .text-blue-800 { 
+  color: #93C5FD !important; 
+}
+
+[data-theme="dark"] .text-rose-700,
+[data-theme="dark"] .text-rose-800,
+[data-theme="dark"] .text-rose-900,
+[data-theme="medium"] .text-rose-700,
+[data-theme="medium"] .text-rose-800,
+[data-theme="medium"] .text-rose-900,
+.dark .text-rose-700,
+.dark .text-rose-800,
+.dark .text-rose-900,
+.ep-portal .text-rose-800 { 
+  color: #FDA4AF !important; 
+}
+
+[data-theme="dark"] .text-indigo-700,
+[data-theme="dark"] .text-indigo-800,
+[data-theme="medium"] .text-indigo-700,
+[data-theme="medium"] .text-indigo-800,
+.dark .text-indigo-700,
+.dark .text-indigo-800 { 
+  color: #A5B4FC !important; 
+}
+
+/* Translucent Soft Card Chips in Dark Mode */
+[data-theme="dark"] .bg-primary-50,
+[data-theme="dark"] .bg-primary-50\/40,
+[data-theme="dark"] .bg-primary-50\/60,
+[data-theme="medium"] .bg-primary-50,
+.dark .bg-primary-50,
+.ep-portal .bg-primary-50 { 
+  background-color: rgba(99, 102, 241, 0.15) !important; 
+}
+
+[data-theme="dark"] .bg-emerald-50,
+[data-theme="dark"] .bg-emerald-50\/70,
+[data-theme="medium"] .bg-emerald-50,
+.dark .bg-emerald-50,
+.ep-portal .bg-emerald-50 { 
+  background-color: rgba(16, 185, 129, 0.15) !important; 
+}
+
+[data-theme="dark"] .bg-amber-50,
+[data-theme="medium"] .bg-amber-50,
+.dark .bg-amber-50,
+.ep-portal .bg-amber-50 { 
+  background-color: rgba(245, 158, 11, 0.15) !important; 
+}
+
+[data-theme="dark"] .bg-blue-50,
+[data-theme="medium"] .bg-blue-50,
+.dark .bg-blue-50,
+.ep-portal .bg-blue-50 { 
+  background-color: rgba(59, 130, 246, 0.15) !important; 
+}
+
+[data-theme="dark"] .bg-rose-50,
+[data-theme="medium"] .bg-rose-50,
+.dark .bg-rose-50,
+.ep-portal .bg-rose-50 { 
+  background-color: rgba(244, 63, 94, 0.15) !important; 
+}
+
+[data-theme="dark"] .bg-slate-100,
+[data-theme="medium"] .bg-slate-100,
+.dark .bg-slate-100,
+.ep-portal .bg-slate-100 { 
+  background-color: rgba(148, 163, 184, 0.15) !important; 
+}
+
+[data-theme="dark"] .border-emerald-200,
+[data-theme="dark"] .border-amber-200,
+[data-theme="dark"] .border-blue-200,
+[data-theme="dark"] .border-rose-200,
+[data-theme="dark"] .border-slate-300,
+[data-theme="medium"] .border-emerald-200,
+[data-theme="medium"] .border-amber-200,
+[data-theme="medium"] .border-blue-200,
+[data-theme="medium"] .border-rose-200,
+[data-theme="medium"] .border-slate-300,
+.dark .border-emerald-200,
+.dark .border-amber-200,
+.dark .border-blue-200,
+.dark .border-rose-200,
+.dark .border-slate-300,
 .ep-portal .border-emerald-200,
 .ep-portal .border-amber-200,
 .ep-portal .border-blue-200,
 .ep-portal .border-rose-200,
-.ep-portal .border-slate-300 { border-color: rgba(148,163,184,.16) !important; }
-
-.ep-portal .recharts-cartesian-grid-horizontal line,
-.ep-portal .recharts-cartesian-grid-vertical line {
-  stroke: rgba(148,163,184,.08) !important;
+.ep-portal .border-slate-300 { 
+  border-color: rgba(148, 163, 184, 0.22) !important; 
 }
 
+/* Form Controls & Native Dropdown Options */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="medium"] input,
+[data-theme="medium"] select,
+[data-theme="medium"] textarea,
+.dark input,
+.dark select,
+.dark textarea {
+  color: #F8FAFC !important;
+  background-color: var(--bg-soft) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] option,
+[data-theme="medium"] option,
+.dark option {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+}
+
+[data-theme="light"] option {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+
+/* Input Placeholders */
+[data-theme="dark"] ::placeholder,
+[data-theme="medium"] ::placeholder,
+.dark ::placeholder {
+  color: #94A3B8 !important;
+  opacity: 0.85 !important;
+}
+
+[data-theme="light"] ::placeholder {
+  color: #64748B !important;
+  opacity: 0.85 !important;
+}
+
+/* Recharts Contrast in Dark Mode */
+[data-theme="dark"] .recharts-cartesian-grid-horizontal line,
+[data-theme="dark"] .recharts-cartesian-grid-vertical line,
+[data-theme="medium"] .recharts-cartesian-grid-horizontal line,
+[data-theme="medium"] .recharts-cartesian-grid-vertical line,
+.dark .recharts-cartesian-grid-horizontal line,
+.dark .recharts-cartesian-grid-vertical line,
+.ep-portal .recharts-cartesian-grid-horizontal line,
+.ep-portal .recharts-cartesian-grid-vertical line {
+  stroke: rgba(148, 163, 184, 0.12) !important;
+}
+
+[data-theme="dark"] .recharts-text,
+[data-theme="dark"] .recharts-cartesian-axis-tick-value,
+[data-theme="medium"] .recharts-text,
+[data-theme="medium"] .recharts-cartesian-axis-tick-value,
+.dark .recharts-text,
+.dark .recharts-cartesian-axis-tick-value,
 .ep-portal .recharts-text,
 .ep-portal .recharts-cartesian-axis-tick-value {
-  fill: #64748b !important;
+  fill: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .recharts-default-tooltip,
+[data-theme="medium"] .recharts-default-tooltip,
+.dark .recharts-default-tooltip {
+  background-color: #0F172A !important;
+  border: 1px solid #2E3D5C !important;
+  color: #F8FAFC !important;
+  border-radius: 8px !important;
 }
 
 @media (max-width: 767px) {

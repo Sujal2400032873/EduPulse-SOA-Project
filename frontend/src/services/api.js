@@ -5,8 +5,13 @@ const rawBase = (import.meta.env.VITE_API_BASE_URL || '').trim();
 let baseURL = '/api';
 
 if (rawBase) {
-  const trimmed = rawBase.replace(/\/+$/, '');
-  baseURL = trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+  // In development with Vite, prefer relative '/api' proxy to eliminate browser CORS duplicates when pointing to local Gateway
+  if (import.meta.env.DEV && (rawBase === 'http://localhost:8080' || rawBase === 'http://localhost:8080/api' || rawBase === 'http://127.0.0.1:8080' || rawBase === 'http://127.0.0.1:8080/api')) {
+    baseURL = '/api';
+  } else {
+    const trimmed = rawBase.replace(/\/+$/, '');
+    baseURL = trimmed.endsWith('/api') ? trimmed : `${trimmed}/api`;
+  }
 }
 
 const api = axios.create({
