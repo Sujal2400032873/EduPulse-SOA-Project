@@ -2,6 +2,14 @@
   "version": 2,
   "rewrites": [
     {
+      "source": "/api/:match*",
+      "destination": "https://edupulse-api-2400032873.eastasia.cloudapp.azure.com/api/:match*"
+    },
+    {
+      "source": "/ws/:match*",
+      "destination": "https://edupulse-api-2400032873.eastasia.cloudapp.azure.com/ws/:match*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

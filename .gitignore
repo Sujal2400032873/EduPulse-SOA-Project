@@ -49,4 +49,22 @@ Thumbs.db
 deployementready.md
 deployment.md
 deployment*.md
+scratch/
+
+# Database dumps and temporary migration files
+*.dump
+data_dump.sql
+*.sql.bak
+
+# SSH keys and certificates
+*.pem
+*.key
+*.pub
+*.cert
+*.crt
+id_rsa*
+
+# Local Docker overrides
+docker-compose.override.yml
+
 

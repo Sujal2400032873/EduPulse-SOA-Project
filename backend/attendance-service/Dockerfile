@@ -18,8 +18,11 @@ WORKDIR /app
 # Copy the generated executable Spring Boot JAR from the build stage
 COPY --from=build /app/target/*.jar app.jar
 
+# JVM memory and GC optimization to prevent OOM
+ENV JAVA_OPTS="-Xms128m -Xmx220m -XX:+UseG1GC -XX:MaxGCPauseMillis=100 -XX:+ExitOnOutOfMemoryError"
+
 # Expose Attendance Service port configured in application.properties (server.port=8083)
 EXPOSE 8083
 
-# Start the Spring Boot application using java -jar
-ENTRYPOINT ["java", "-jar", "app.jar"]
+# Start the Spring Boot application using java with JAVA_OPTS
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
