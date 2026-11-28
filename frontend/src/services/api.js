@@ -51,6 +51,12 @@ api.interceptors.response.use(
       }
 
       let message = data?.message || data?.error;
+      if (data?.fieldErrors && typeof data.fieldErrors === 'object') {
+        const errList = Object.values(data.fieldErrors).filter((v) => typeof v === 'string');
+        if (errList.length > 0) {
+          message = errList.join('. ');
+        }
+      }
       if (!message && typeof data === 'object' && data !== null) {
         const values = Object.values(data).filter((v) => typeof v === 'string');
         if (values.length > 0) message = values.join(', ');

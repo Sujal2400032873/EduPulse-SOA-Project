@@ -373,6 +373,7 @@ export default function LoginPage() {
                   <input
                     type="text"
                     required
+                    minLength={3}
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     placeholder="e.g. klu250, student, faculty, admin"
@@ -392,12 +393,16 @@ export default function LoginPage() {
                   <input
                     type="password"
                     required
+                    minLength={8}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
                     className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-750 text-white placeholder-slate-500 text-xs focus:ring-2 focus:ring-saffron-500 focus:border-saffron-500 focus:outline-none transition"
                   />
                 </div>
+                {isRegister && (
+                  <p className="text-[10px] text-slate-400 mt-1">Must be at least 8 characters</p>
+                )}
               </div>
 
               <button
