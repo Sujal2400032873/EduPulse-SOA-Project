@@ -1,0 +1,89 @@
+name: Build and Push Microservices to Azure Container Registry
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  REGISTRY: edupulseacr24.azurecr.io
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Azure Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: edupulseacr24
+          password: ${{ secrets.ACR_PASSWORD }}
+
+      - name: Build and push Eureka Server
+        uses: docker/build-push-action@v5
+        with:
+          context: backend/eureka_server
+          push: true
+          tags: ${{ env.REGISTRY }}/edupulse/eureka-server:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and push Auth Service
+        uses: docker/build-push-action@v5
+        with:
+          context: backend/auth_service
+          push: true
+          tags: ${{ env.REGISTRY }}/edupulse/auth-service:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and push Student Service
+        uses: docker/build-push-action@v5
+        with:
+          context: backend/student-service
+          push: true
+          tags: ${{ env.REGISTRY }}/edupulse/student-service:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and push Attendance Service
+        uses: docker/build-push-action@v5
+        with:
+          context: backend/attendance-service
+          push: true
+          tags: ${{ env.REGISTRY }}/edupulse/attendance-service:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and push Result Service
+        uses: docker/build-push-action@v5
+        with:
+          context: backend/result-service
+          push: true
+          tags: ${{ env.REGISTRY }}/edupulse/result-service:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and push SOAP Service
+        uses: docker/build-push-action@v5
+        with:
+          context: backend/soap-student-lookup
+          push: true
+          tags: ${{ env.REGISTRY }}/edupulse/soap-service:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build and push API Gateway
+        uses: docker/build-push-action@v5
+        with:
+          context: backend/api-gateway
+          push: true
+          tags: ${{ env.REGISTRY }}/edupulse/api-gateway:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
